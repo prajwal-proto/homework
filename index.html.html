@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+
+  <!-- INTERNAL CSS: all styles live inside this <style> tag in the <head> -->
+  <style>
+    /* ---------- 1. Reset and page background ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 16px;
+      color: #2d3047;
+    }
+
+    /* ---------- 2. The form card ---------- */
+    .form-container {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      animation: slideUp 0.7s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- 3. Header ---------- */
+    .form-header {
+      background: linear-gradient(90deg, #ff6a88, #ff99ac);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .form-header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .form-header p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* ---------- 4. Form body ---------- */
+    form {
+      padding: 30px 36px 36px;
+    }
+
+    fieldset {
+      border: 2px dashed #c9b6ff;
+      border-radius: 14px;
+      padding: 18px 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    legend {
+      padding: 4px 14px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #764ba2;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .field {
+      margin-top: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #4a3f6b;
+    }
+
+    .required {
+      color: #e63946;
+    }
+
+    /* ---------- 5. Text inputs, select, textarea ---------- */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #2d3047;
+      background: #f6f3ff;
+      border: 2px solid #e0d7ff;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #b79cff;
+    }
+
+    /* Glow effect when the user clicks inside a field */
+    input:focus,
+    select:focus,
+    textarea:focus {
+      background: #ffffff;
+      border-color: #764ba2;
+      box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.2);
+    }
+
+    ::placeholder {
+      color: #a99fc7;
+    }
+
+    /* ---------- 6. Radio buttons and checkboxes ---------- */
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      margin: 0;
+      background: #f6f3ff;
+      border: 2px solid #e0d7ff;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .option:hover {
+      background: #ece4ff;
+      border-color: #b79cff;
+      transform: translateY(-2px);
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #764ba2; /* colors the tick / dot */
+      cursor: pointer;
+    }
+
+    /* ---------- 7. Buttons ---------- */
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 13px 34px;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit {
+      color: #ffffff;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      box-shadow: 0 6px 16px rgba(118, 75, 162, 0.4);
+    }
+
+    .btn-reset {
+      color: #764ba2;
+      background: #f0e9ff;
+      border: 2px solid #c9b6ff;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* ---------- 8. Footer ---------- */
+    .form-footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: #7a6fa0;
+      background: #f6f3ff;
+    }
+
+    /* ---------- 9. Mobile friendly ---------- */
+    @media (max-width: 520px) {
+      form {
+        padding: 20px 18px 28px;
+      }
+      .form-header h1 {
+        font-size: 1.5rem;
+      }
+      .buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+
+    <div class="form-header">
+      <h1>Student Registration</h1>
+      <p>Fill in the details below to create your account</p>
+    </div>
+
+    <form action="#" method="post">
+
+      <!-- Personal information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <div class="field">
+          <label for="name">Full Name <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="98XXXXXXXX">
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob">
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="options">
+            <label class="option"><input type="radio" name="gender" value="male"> Male</label>
+            <label class="option"><input type="radio" name="gender" value="female"> Female</label>
+            <label class="option"><input type="radio" name="gender" value="other"> Other</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Account details -->
+      <fieldset>
+        <legend>Account Details</legend>
+
+        <div class="field">
+          <label for="password">Password <span class="required">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
+        </div>
+      </fieldset>
+
+      <!-- Education and interests -->
+      <fieldset>
+        <legend>Education and Interests</legend>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" name="course">
+            <option value="">-- Select a course --</option>
+            <option value="bit">BIT</option>
+            <option value="bca">BCA</option>
+            <option value="bsc">BSc CSIT</option>
+            <option value="bba">BBA</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Hobbies</label>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="hobby" value="reading"> Reading</label>
+            <label class="option"><input type="checkbox" name="hobby" value="gaming"> Gaming</label>
+            <label class="option"><input type="checkbox" name="hobby" value="music"> Music</label>
+            <label class="option"><input type="checkbox" name="hobby" value="sports"> Sports</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Address / Comments</label>
+          <textarea id="address" name="address" placeholder="Write something here..."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="option" style="border-radius: 12px;">
+          <input type="checkbox" name="terms" required>
+          I agree to the terms and conditions
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset">Reset</button>
+      </div>
+
+    </form>
+
+    <div class="form-footer">Made with HTML5 and Internal CSS</div>
+  </div>
+</body>
+</html>
